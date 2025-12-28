@@ -1,0 +1,17 @@
+.gmail-auth-section {
+  max-width: 800px;
+}
+
+.gmail-auth-section .card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gmail-auth-section .btn {
+  transition: all 0.2s ease;
+}
+
+.gmail-auth-section .btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+

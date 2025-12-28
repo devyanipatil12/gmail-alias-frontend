@@ -1,0 +1,40 @@
+.test-email-section {
+  width: 100%;
+}
+
+.test-email-section .card {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.test-email-section .card-header {
+  padding: 16px 20px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.test-email-section .card-body {
+  padding: 20px;
+}
+
+.test-email-section .form-label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.test-email-section .form-control,
+.test-email-section .form-select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.test-email-section .mb-3 {
+  margin-bottom: 16px;
+}
+
+.test-email-section .alert {
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+

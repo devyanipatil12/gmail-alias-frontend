@@ -1,0 +1,52 @@
+{
+  "name": "@npm-workspace-demo/gmail-alias-app",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@mondaycom/apps-cli": "^3.6.1",
+    "@mondaycom/apps-sdk": "^3.0.10",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "monday-sdk-js": "^0.5.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "prepack": "npm run build",
+    "pack": "rimraf test.zip && pushd build && zip -r ../build.zip . && popd",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ],
+    "parser": "@babel/eslint-parser"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.20.8",
+    "@babel/core": "^7.20.8",
+    "@babel/plugin-syntax-jsx": "^7.25.9",
+    "@babel/preset-react": "^7.26.3",
+    "rimraf": "^6.0.1"
+  }
+}
+

@@ -1,0 +1,22 @@
+.recipe-list {
+  max-width: 1200px;
+}
+
+.recipe-list .card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-item {
+  transition: all 0.2s ease;
+}
+
+.recipe-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.recipes-list {
+  max-height: 600px;
+  overflow-y: auto;
+}
+

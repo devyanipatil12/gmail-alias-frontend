@@ -1,0 +1,19 @@
+.recipe-configurator {
+  max-width: 1000px;
+}
+
+.recipe-configurator .card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-configurator .form-select,
+.recipe-configurator .form-control {
+  transition: border-color 0.2s ease;
+}
+
+.recipe-configurator .form-select:focus,
+.recipe-configurator .form-control:focus {
+  border-color: #0073ea !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 115, 234, 0.25) !important;
+}
+
