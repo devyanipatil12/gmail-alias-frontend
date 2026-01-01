@@ -138,7 +138,7 @@ This app solves the problem of sending automated emails from Gmail aliases (inst
 
 ### Backend Setup
 
-See `monday-apps-backend/README.md` and `monday-apps-backend/SETUP_INSTRUCTIONS.md` for complete backend setup.
+See `monday-apps-backend/README.md` for complete backend setup instructions.
 
 **Required Environment Variables**:
 ```env
@@ -388,7 +388,7 @@ When configuring a recipe:
 
 ### Backend Deployment
 
-See `monday-apps-backend/DEPLOYMENT.md` for detailed instructions.
+See `monday-apps-backend/README.md` for detailed deployment instructions.
 
 **Key Points**:
 - Set all environment variables in production

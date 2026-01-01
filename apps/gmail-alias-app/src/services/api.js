@@ -1,6 +1,7 @@
 // API Service for Gmail Alias Email Automation
-// Force localhost for local development
-const BACKEND_URL = 'http://localhost:3000';
+// Use environment variable for backend URL, fallback to Heroku production URL
+// For local development, create .env file with: REACT_APP_BACKEND_URL=http://localhost:3000
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'https://gmail-alias-automation-ac51ee01aa0f.herokuapp.com';
 
 // Helper function to get monday token
 const getMondayToken = async (monday) => {
