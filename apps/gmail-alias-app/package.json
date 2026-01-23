@@ -2,7 +2,9 @@
   "name": "@npm-workspace-demo/gmail-alias-app",
   "version": "0.1.0",
   "private": true,
+  "homepage": ".",
   "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.1.0",
     "@mondaycom/apps-cli": "^3.6.1",
     "@mondaycom/apps-sdk": "^3.0.10",
     "@testing-library/jest-dom": "^5.17.0",
@@ -18,7 +20,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "prepack": "npm run build",
-    "pack": "rimraf test.zip && pushd build && zip -r ../build.zip . && popd",
+    "pack": "rimraf build.zip && bestzip build.zip build/*",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -46,7 +48,7 @@
     "@babel/core": "^7.20.8",
     "@babel/plugin-syntax-jsx": "^7.25.9",
     "@babel/preset-react": "^7.26.3",
+    "bestzip": "^2.2.1",
     "rimraf": "^6.0.1"
   }
 }
-

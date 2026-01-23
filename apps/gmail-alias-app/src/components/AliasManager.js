@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import mondaySdk from 'monday-sdk-js';
-import { getAliases, addAlias, verifyAlias, deleteAlias } from '../services/api';
+import { getAliases, addAlias, verifyAlias, deleteAlias, resendVerification } from '../services/api';
 import './AliasManager.css';
 
 const AliasManager = ({ userId, fontCol, bgCol, gmailConnected }) => {
@@ -13,6 +13,7 @@ const AliasManager = ({ userId, fontCol, bgCol, gmailConnected }) => {
   const [verifyingAlias, setVerifyingAlias] = useState(null);
   const [verificationCode, setVerificationCode] = useState('');
   const [verifying, setVerifying] = useState(false);
+  const [resending, setResending] = useState(null);
   const monday = mondaySdk();
 
   useEffect(() => {
@@ -180,6 +181,28 @@ const AliasManager = ({ userId, fontCol, bgCol, gmailConnected }) => {
     } catch (err) {
       console.error('Error deleting alias:', err);
       setError(err.message || 'Failed to delete alias.');
+    }
+  };
+
+  const handleResendVerification = async (aliasId) => {
+    try {
+      setResending(aliasId);
+      setError(null);
+      setSuccess(null);
+
+      await resendVerification(userId, aliasId, monday);
+      
+      setSuccess('Verification code sent successfully! Please check your email.');
+      
+      // Refresh list after a moment
+      setTimeout(() => {
+        loadAliases();
+      }, 2000);
+    } catch (err) {
+      console.error('Error resending verification:', err);
+      setError(err.message || 'Failed to resend verification code.');
+    } finally {
+      setResending(null);
     }
   };
 
@@ -392,22 +415,51 @@ const AliasManager = ({ userId, fontCol, bgCol, gmailConnected }) => {
                     </div>
                     <div style={{ display: 'flex', gap: '8px' }}>
                       {(alias.status === 'pending' || !alias.verified) && (
-                        <button
-                          onClick={() => handleVerifyAlias(alias.id)}
-                          className="btn btn-sm btn-outline-success"
-                          style={{
-                            padding: '6px 12px',
-                            fontSize: '12px',
-                            borderRadius: '4px',
-                            border: '1px solid #00c875',
-                            backgroundColor: 'transparent',
-                            color: '#00c875',
-                            cursor: 'pointer'
-                          }}
-                        >
-                          <i className="fas fa-check" style={{ marginRight: '4px' }} />
-                          Verify
-                        </button>
+                        <>
+                          <button
+                            onClick={() => handleResendVerification(alias.id)}
+                            className="btn btn-sm btn-outline-primary"
+                            disabled={resending === alias.id}
+                            style={{
+                              padding: '6px 12px',
+                              fontSize: '12px',
+                              borderRadius: '4px',
+                              border: '1px solid #0073ea',
+                              backgroundColor: 'transparent',
+                              color: '#0073ea',
+                              cursor: resending === alias.id ? 'not-allowed' : 'pointer',
+                              opacity: resending === alias.id ? 0.6 : 1
+                            }}
+                          >
+                            {resending === alias.id ? (
+                              <>
+                                <i className="fas fa-spinner fa-spin" style={{ marginRight: '4px' }} />
+                                Sending...
+                              </>
+                            ) : (
+                              <>
+                                <i className="fas fa-paper-plane" style={{ marginRight: '4px' }} />
+                                Re-send Code
+                              </>
+                            )}
+                          </button>
+                          <button
+                            onClick={() => handleVerifyAlias(alias.id)}
+                            className="btn btn-sm btn-outline-success"
+                            style={{
+                              padding: '6px 12px',
+                              fontSize: '12px',
+                              borderRadius: '4px',
+                              border: '1px solid #00c875',
+                              backgroundColor: 'transparent',
+                              color: '#00c875',
+                              cursor: 'pointer'
+                            }}
+                          >
+                            <i className="fas fa-check" style={{ marginRight: '4px' }} />
+                            Verify
+                          </button>
+                        </>
                       )}
                       <button
                         onClick={() => handleDeleteAlias(alias.id)}

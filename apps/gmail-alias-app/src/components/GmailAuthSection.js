@@ -18,6 +18,14 @@ const GmailAuthSection = ({ userId, fontCol, bgCol, onConnectionChange }) => {
     try {
       setError(null);
       
+      // Check if userId is available
+      if (!userId) {
+        console.log('No userId available yet, skipping auth check');
+        setAuthStatus({ connected: false });
+        setLoading(false);
+        return;
+      }
+      
       // Check backend auth status
       const status = await checkGmailAuth(userId, monday);
       console.log('Auth status from backend:', status);
@@ -56,8 +64,14 @@ const GmailAuthSection = ({ userId, fontCol, bgCol, onConnectionChange }) => {
     } catch (err) {
       console.error('Error loading auth status:', err);
       // Don't show error if it's just "No tokens found" - that's normal before first auth
-      if (!err.message.includes('No tokens found')) {
-        setError(err.message);
+      const errorMessage = err.message || 'Unknown error';
+      if (!errorMessage.includes('No tokens found') && 
+          !errorMessage.includes('Failed to fetch') &&
+          !errorMessage.includes('NetworkError')) {
+        setError(errorMessage);
+      } else {
+        // "Failed to fetch" or "No tokens found" is normal before first connection
+        console.log('Normal state: Gmail not connected yet');
       }
       setAuthStatus({ connected: false });
     } finally {

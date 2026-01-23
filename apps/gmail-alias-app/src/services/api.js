@@ -63,8 +63,14 @@ const createHeaders = async (monday, additionalHeaders = {}) => {
 // Helper function to handle API responses
 const handleResponse = async (response) => {
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ error: 'Network error' }));
-    throw new Error(error.error || `HTTP error! status: ${response.status}`);
+    let errorData;
+    try {
+      errorData = await response.json();
+    } catch (e) {
+      // If response is not JSON, create a generic error
+      errorData = { error: `HTTP error! status: ${response.status}` };
+    }
+    throw new Error(errorData.error || errorData.message || `HTTP error! status: ${response.status}`);
   }
   return response.json();
 };
@@ -72,13 +78,28 @@ const handleResponse = async (response) => {
 // Gmail OAuth APIs
 export const checkGmailAuth = async (userId, monday = null) => {
   try {
+    if (!userId) {
+      return { connected: false, error: 'User ID not available' };
+    }
+    
     const headers = await createHeaders(monday);
     const response = await fetch(`${BACKEND_URL}/gmail-alias/auth/status/${userId}`, {
-      headers
+      headers,
+      method: 'GET'
     });
     return await handleResponse(response);
   } catch (error) {
     console.error('Error checking Gmail auth:', error);
+    // Return a friendly response instead of throwing
+    // "No tokens found" is a normal state before first connection
+    if (error.message && error.message.includes('No tokens found')) {
+      return { connected: false, error: 'No tokens found' };
+    }
+    // For network errors, return a connected: false state
+    if (error.message && (error.message.includes('Failed to fetch') || error.message.includes('NetworkError'))) {
+      console.warn('Network error checking auth status - this is normal if backend is unreachable');
+      return { connected: false, error: 'Unable to check connection status' };
+    }
     throw error;
   }
 };
@@ -244,6 +265,21 @@ export const verifyAlias = async (userId, aliasId, code, monday = null) => {
     return await handleResponse(response);
   } catch (error) {
     console.error('Error verifying alias:', error);
+    throw error;
+  }
+};
+
+export const resendVerification = async (userId, aliasId, monday = null) => {
+  try {
+    const headers = await createHeaders(monday);
+    const response = await fetch(`${BACKEND_URL}/gmail-alias/aliases/${aliasId}/resend-verification`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ userId }),
+    });
+    return await handleResponse(response);
+  } catch (error) {
+    console.error('Error resending verification:', error);
     throw error;
   }
 };
